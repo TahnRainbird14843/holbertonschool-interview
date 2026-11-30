@@ -17,7 +17,8 @@ def isWinner(x, nums):
             next_prime = arr[0]
             multiple = next_prime
             while multiple <= nums[i]:
-                arr.remove(multiple)
+                if multiple in arr:
+                    arr.remove(multiple)
                 multiple += next_prime
             primes += 1
         if primes % 2 == 0:
