@@ -5,15 +5,18 @@
 
 def isWinner(x, nums):
     """get the winner"""
+    if x <= 0 or not nums:
+        return None
+
     i = 0
     ben_wins = 0
     while i < x and i < len(nums):
-        arr = [i for i in range(2, nums[i])]
+        arr = [i for i in range(2, nums[i] + 1)]
         primes = 0
         while arr:
             next_prime = arr[0]
             multiple = next_prime
-            while multiple < nums[i]:
+            while multiple <= nums[i]:
                 arr.remove(multiple)
                 multiple += next_prime
             primes += 1
