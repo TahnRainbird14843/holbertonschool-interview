@@ -8,25 +8,27 @@ def isWinner(x, nums):
     if x <= 0 or not nums:
         return None
 
-    i = 0
-    ben_wins = 0
-    while i < x and i < len(nums):
-        arr = [i for i in range(2, nums[i] + 1)]
-        primes = 0
-        while arr:
-            next_prime = arr[0]
-            multiple = next_prime
-            while multiple <= nums[i]:
-                if multiple in arr:
-                    arr.remove(multiple)
-                multiple += next_prime
-            primes += 1
-        if primes % 2 == 0:
-            ben_wins += 1
-        i += 1
+    rounds = min(x, len(nums))
+    max_number = max(nums)
 
-    if ben_wins > x / 2:
+    sieve = [1] * max(2, max_number + 1)
+    sieve[0] = sieve[1] = 0
+
+    for i in range(2, max_number // 2 + 1):
+        if sieve[i] == 1:
+            for j in range(i * i, max_number + 1, i):
+                sieve[j] = 0
+
+    maria_wins = 0
+    ben_wins = 0
+    for num in nums[:rounds]:
+        if (sum(sieve[:num]) % 2 == 0):
+            ben_wins += 1
+        else:
+            maria_wins += 1
+
+    if ben_wins > maria_wins:
         return "Ben"
-    if ben_wins == x // 2:
-        return None
-    return "Maria"
+    if maria_wins > ben_wins:
+        return "Maria"
+    return None
