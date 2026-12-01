@@ -21,8 +21,9 @@ def isWinner(x, nums):
 
     maria_wins = 0
     ben_wins = 0
+
     for num in nums[:rounds]:
-        if (sum(sieve[:num]) % 2 == 0):
+        if (sum(sieve[:num + 1]) % 2 == 0):
             ben_wins += 1
         else:
             maria_wins += 1

@@ -2,4 +2,4 @@
 
 isWinner = __import__('0-prime_game').isWinner
 
-print("Winner: {}".format(isWinner(4, [11, 30, 1, 7])))
+print("Winner: {}".format(isWinner(10, [5, 5, 5, 5, 5, 2, 2, 2, 2, 2])))
